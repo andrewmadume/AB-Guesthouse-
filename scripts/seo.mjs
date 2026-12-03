@@ -1,7 +1,6 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-const config = await readFile("src/config/site.ts", "utf8");
-const origin =
-  process.env.SITE_URL || config.match(/siteUrl:\s*'([^']*)'/)?.[1] || "";
+import { site } from "../src/config/site.ts";
+const origin = process.env.SITE_URL || site.siteUrl;
 const routes = [
   "/",
   "/about",
@@ -69,3 +68,4 @@ if (origin) {
 console.log(
   `Generated ${routes.length} static route entrypoints and custom 404.`,
 );
+
